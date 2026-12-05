@@ -1,327 +1,914 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROYAL LUXE | Luxury Jewellery</title>
-  <meta name="description" content="Discover timeless luxury jewellery, royal bridal sets and gentleman's accessories at Royal Luxe.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ROYAL LUXE | Luxury Jewellery</title>
+
+    <meta name="description"
+        content="Discover timeless luxury jewellery, royal bridal sets and gentleman's accessories at Royal Luxe.">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <script>
+    // Redirect visitors to login if they have no active session
+    if (sessionStorage.getItem("royalLuxeLoggedIn") !== "true") {
+        window.location.replace("login.html");
+    }
+</script>
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="./script.js" defer></script>
+
 </head>
 
 <body>
 
-  <div class="gold-dust" id="goldDust"></div>
+    <!-- GOLD DUST PARTICLES -->
+    <div class="gold-dust" id="goldDust"></div>
 
-  <!-- ANNOUNCEMENT -->
-  <div class="announcement">
-    <p>✦ DISCOVER TIMELESS LUXURY — COMPLIMENTARY SHIPPING ON ORDERS OVER RS. 50,000 ✦</p>
-  </div>
 
-  <!-- NAVBAR -->
-  <header class="header">
-    <nav class="navbar">
-      <a href="#home" class="logo">
-        ROYAL <span>LUXE</span>
-        <small>THE ART OF FINE JEWELLERY</small>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
-        <i class="fas fa-bars"></i>
-      </button>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">HOME</a></li>
-        <li><a href="#collections">COLLECTIONS</a></li>
-        <li><a href="#womenCollection">WOMEN</a></li>
-        <li><a href="#menCollection">MEN</a></li>
-        <li><a href="#about">OUR STORY</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button id="searchToggle" aria-label="Search"><i class="fas fa-search"></i></button>
-        <button id="cartToggle" class="cart-icon" aria-label="Shopping cart">
-          <i class="fas fa-shopping-bag"></i>
-          <span id="cartCount">0</span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- SEARCH PANEL -->
-  <div class="search-panel" id="searchPanel">
-    <div class="search-inner">
-      <i class="fas fa-search"></i>
-      <input type="text" id="searchInput" placeholder="Search jewellery, watches, rings...">
-      <button id="searchClose" aria-label="Close search"><i class="fas fa-times"></i></button>
-    </div>
-  </div>
-
-  <main>
-
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <span class="eyebrow">✦ THE ART OF ROYAL ELEGANCE ✦</span>
-        <h1>Luxury Is<br><span>In Every Detail</span></h1>
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement">
         <p>
-          Discover exceptional jewellery and timeless creations
-          designed for those who appreciate elegance, beauty and prestige.
+            ✦ DISCOVER TIMELESS LUXURY —
+            COMPLIMENTARY SHIPPING ON ORDERS OVER RS. 50,000 ✦
         </p>
-        <div class="hero-buttons">
-          <a href="#collections" class="gold-btn">EXPLORE COLLECTION <i class="fas fa-arrow-right"></i></a>
-          <a href="#about" class="text-btn">OUR STORY</a>
+    </div>
+
+
+    <!-- =====================================
+         NAVIGATION BAR
+    ====================================== -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <!-- BRAND LOGO -->
+            <a href="#home" class="logo">
+                ROYAL <span>LUXE</span>
+                <small>THE ART OF FINE JEWELLERY</small>
+            </a>
+
+
+            <!-- MOBILE MENU -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+
+            <!-- NAVIGATION LINKS -->
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#home">HOME</a></li>
+
+                <li><a href="#collections">COLLECTIONS</a></li>
+
+                <li><a href="#womenCollection">WOMEN</a></li>
+
+                <li><a href="#menCollection">MEN</a></li>
+
+                <li><a href="#about">OUR STORY</a></li>
+
+            </ul>
+
+
+            <!-- NAVIGATION ACTIONS -->
+            <div class="nav-actions">
+
+                <!-- SEARCH BUTTON -->
+                <button id="searchToggle" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+
+
+                <!-- CART BUTTON -->
+                <button id="cartToggle" class="cart-icon" aria-label="Shopping cart">
+
+                    <i class="fas fa-shopping-bag"></i>
+
+                    <span id="cartCount">0</span>
+
+                </button>
+
+
+                <!-- LOGIN BUTTON -->
+                <a href="login.html" class="login-nav-btn">
+
+                    <i class="fas fa-user"></i>
+
+                    LOGIN
+
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================
+         SEARCH PANEL
+    ====================================== -->
+
+    <div class="search-panel" id="searchPanel">
+
+        <div class="search-inner">
+
+            <i class="fas fa-search"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search jewellery, watches, rings..."
+            >
+
+            <button id="searchClose" aria-label="Close search">
+                <i class="fas fa-times"></i>
+            </button>
+
         </div>
-        <div class="hero-stats">
-          <div><strong>TIMELESS</strong><span>DESIGNS</span></div>
-          <div><strong>ROYAL</strong><span>CRAFTSMANSHIP</span></div>
-          <div><strong>FINE</strong><span>DETAILS</span></div>
+
+    </div>
+
+
+
+    <main>
+
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    ✦ THE ART OF ROYAL ELEGANCE ✦
+                </span>
+
+                <h1>
+                    Luxury Is<br>
+                    <span>In Every Detail</span>
+                </h1>
+
+                <p>
+                    Discover exceptional jewellery and timeless creations
+                    designed for those who appreciate elegance, beauty and prestige.
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a href="#collections" class="gold-btn">
+                        EXPLORE COLLECTION
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#about" class="text-btn">
+                        OUR STORY
+                    </a>
+
+                </div>
+
+
+                <!-- HERO STATS -->
+                <div class="hero-stats">
+
+                    <div>
+                        <strong>TIMELESS</strong>
+                        <span>DESIGNS</span>
+                    </div>
+
+                    <div>
+                        <strong>ROYAL</strong>
+                        <span>CRAFTSMANSHIP</span>
+                    </div>
+
+                    <div>
+                        <strong>FINE</strong>
+                        <span>DETAILS</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-side-note">
+                ROYAL LUXE · EST. 2026
+            </div>
+
+
+            <a href="#collections" class="scroll-indicator">
+
+                <span>SCROLL TO DISCOVER</span>
+
+                <i class="fas fa-chevron-down"></i>
+
+            </a>
+
+        </section>
+
+
+
+        <!-- =====================================
+             MARQUEE SECTION
+        ====================================== -->
+
+        <div class="marquee">
+
+            <div class="marquee-track">
+
+                <span>✦ ROYAL ELEGANCE</span>
+                <span>✦ TIMELESS BEAUTY</span>
+                <span>✦ LUXURY REDEFINED</span>
+                <span>✦ EXQUISITE CRAFTSMANSHIP</span>
+
+                <span>✦ ROYAL ELEGANCE</span>
+                <span>✦ TIMELESS BEAUTY</span>
+                <span>✦ LUXURY REDEFINED</span>
+                <span>✦ EXQUISITE CRAFTSMANSHIP</span>
+
+            </div>
+
         </div>
-      </div>
-      <div class="hero-side-note">ROYAL LUXE · EST. 2026</div>
-      <a href="#collections" class="scroll-indicator">
-        <span>SCROLL TO DISCOVER</span>
-        <i class="fas fa-chevron-down"></i>
-      </a>
-    </section>
 
-    <!-- INTRO STRIP -->
-    <div class="marquee">
-      <div class="marquee-track">
-        <span>✦ ROYAL ELEGANCE</span>
-        <span>✦ TIMELESS BEAUTY</span>
-        <span>✦ LUXURY REDEFINED</span>
-        <span>✦ EXQUISITE CRAFTSMANSHIP</span>
-        <span>✦ ROYAL ELEGANCE</span>
-        <span>✦ TIMELESS BEAUTY</span>
-        <span>✦ LUXURY REDEFINED</span>
-        <span>✦ EXQUISITE CRAFTSMANSHIP</span>
-      </div>
-    </div>
 
-    <!-- COLLECTIONS -->
-    <section class="collections section-padding" id="collections">
-      <div class="section-heading">
-        <span class="eyebrow">CURATED FOR YOU</span>
-        <h2>Discover Our <span>Collections</span></h2>
-        <p>Exceptional pieces that celebrate your individual style.</p>
-      </div>
 
-      <div class="collection-categories">
-        <a href="#womenCollection" class="category-tile women-tile">
-          <div class="category-tile-content">
-            <span>FOR HER</span>
-            <h3>Women's Collection</h3>
-            <p>Beauty in every detail</p>
-            <b>EXPLORE <i class="fas fa-arrow-right"></i></b>
-          </div>
-        </a>
+        <!-- =====================================
+             COLLECTION CATEGORIES
+        ====================================== -->
 
-        <a href="#menCollection" class="category-tile men-tile">
-          <div class="category-tile-content">
-            <span>FOR HIM</span>
-            <h3>Men's Collection</h3>
-            <p>Power. Prestige. Timeless Gold.</p>
-            <b>EXPLORE <i class="fas fa-arrow-right"></i></b>
-          </div>
-        </a>
-      </div>
-    </section>
+        <section class="collections section-padding" id="collections">
 
-    <!-- PRODUCT COLLECTION -->
-    <section class="product-section section-padding" id="womenCollection">
-      <div class="section-heading">
-        <span class="eyebrow">THE WOMEN'S EDIT</span>
-        <h2>Women's <span>Collection</span></h2>
-        <p>Bridal elegance, diamonds and precious creations.</p>
-      </div>
+            <div class="section-heading">
 
-      <div class="product-toolbar">
-        <div class="filter-container" id="filters">
-          <button class="filter-btn active" data-filter="all">ALL</button>
-          <button class="filter-btn" data-filter="bridal">BRIDAL</button>
-          <button class="filter-btn" data-filter="diamond">DIAMOND</button>
-          <button class="filter-btn" data-filter="ruby">RUBY</button>
-          <button class="filter-btn" data-filter="gold">GOLD</button>
-          <button class="filter-btn" data-filter="men">MEN</button>
+                <span class="eyebrow">CURATED FOR YOU</span>
+
+                <h2>
+                    Discover Our <span>Collections</span>
+                </h2>
+
+                <p>
+                    Exceptional pieces that celebrate your individual style.
+                </p>
+
+            </div>
+
+
+            <div class="collection-categories">
+
+
+                <!-- WOMEN CATEGORY -->
+
+                <a href="#womenCollection" class="category-tile women-tile">
+
+                    <div class="category-tile-content">
+
+                        <span>FOR HER</span>
+
+                        <h3>Women's Collection</h3>
+
+                        <p>Beauty in every detail</p>
+
+                        <b>
+                            EXPLORE
+                            <i class="fas fa-arrow-right"></i>
+                        </b>
+
+                    </div>
+
+                </a>
+
+
+
+                <!-- MEN CATEGORY -->
+
+                <a href="#menCollection" class="category-tile men-tile">
+
+                    <div class="category-tile-content">
+
+                        <span>FOR HIM</span>
+
+                        <h3>Men's Collection</h3>
+
+                        <p>Power. Prestige. Timeless Gold.</p>
+
+                        <b>
+                            EXPLORE
+                            <i class="fas fa-arrow-right"></i>
+                        </b>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             WOMEN'S PRODUCT COLLECTION
+        ====================================== -->
+
+        <section class="product-section section-padding" id="womenCollection">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">THE WOMEN'S EDIT</span>
+
+                <h2>
+                    Women's <span>Collection</span>
+                </h2>
+
+                <p>
+                    Bridal elegance, diamonds and precious creations.
+                </p>
+
+            </div>
+
+
+            <!-- PRODUCT FILTERS AND SORTING -->
+
+            <div class="product-toolbar">
+
+                <div class="filter-container" id="filters">
+
+                    <button class="filter-btn active" data-filter="all">
+                        ALL
+                    </button>
+
+                    <button class="filter-btn" data-filter="bridal">
+                        BRIDAL
+                    </button>
+
+                    <button class="filter-btn" data-filter="diamond">
+                        DIAMOND
+                    </button>
+
+                    <button class="filter-btn" data-filter="ruby">
+                        RUBY
+                    </button>
+
+                    <button class="filter-btn" data-filter="gold">
+                        GOLD
+                    </button>
+
+                    <button class="filter-btn" data-filter="men">
+                        MEN
+                    </button>
+
+                </div>
+
+
+                <!-- SORT PRODUCTS -->
+
+                <select id="sortSelect" aria-label="Sort products">
+
+                    <option value="default">Sort: Featured</option>
+
+                    <option value="low">Price: Low to High</option>
+
+                    <option value="high">Price: High to Low</option>
+
+                    <option value="name">Name: A to Z</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DYNAMIC PRODUCT GRID -->
+
+            <div class="product-grid" id="collectionGrid"></div>
+
+
+            <!-- NO RESULTS MESSAGE -->
+
+            <div class="no-results" id="noResults">
+                No products found. Try another search.
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             MEN'S COLLECTION
+        ====================================== -->
+
+        <section class="men-section section-padding" id="menCollection">
+
+
+            <!-- MEN BANNER -->
+
+            <div class="men-banner">
+
+                <div>
+
+                    <span class="eyebrow">
+                        THE GENTLEMAN'S EDITION
+                    </span>
+
+                    <h2>
+                        Power. Prestige.<br>
+                        <span>Timeless Gold.</span>
+                    </h2>
+
+                    <p>
+                        Discover bold watches, statement rings
+                        and refined accessories.
+                    </p>
+
+                    <button class="gold-btn" id="menShopBtn">
+
+                        EXPLORE MEN'S COLLECTION
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="men-banner-mark">
+                    RL
+                </div>
+
+            </div>
+
+
+
+            <!-- MEN PRODUCT HEADING -->
+
+            <div class="section-heading men-heading">
+
+                <span class="eyebrow">
+                    CRAFTED FOR HIM
+                </span>
+
+                <h2>
+                    The Gentleman's <span>Collection</span>
+                </h2>
+
+                <p>
+                    Distinctive accessories for a confident style.
+                </p>
+
+            </div>
+
+
+            <!-- MEN PRODUCT GRID -->
+
+            <div class="men-product-grid" id="menProductGrid"></div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             BRAND BANNER
+        ====================================== -->
+
+        <section class="royal-banner" id="about">
+
+            <div class="royal-banner-content">
+
+                <span class="eyebrow">
+                    THE ROYAL LUXE PROMISE
+                </span>
+
+                <h2>
+                    Wear Your <span>Legacy</span>
+                </h2>
+
+                <p>
+                    Every creation tells a story of elegance, artistry
+                    and timeless beauty. Find the piece that becomes part of yours.
+                </p>
+
+                <a href="#collections" class="gold-btn">
+
+                    DISCOVER THE COLLECTION
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FEATURES SECTION
+        ====================================== -->
+
+        <section class="features section-padding">
+
+
+            <div class="feature">
+
+                <i class="fas fa-gem"></i>
+
+                <h3>Exquisite Designs</h3>
+
+                <p>
+                    Thoughtfully selected luxury pieces.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <i class="fas fa-crown"></i>
+
+                <h3>Royal Elegance</h3>
+
+                <p>
+                    Timeless styles for every occasion.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <i class="fas fa-box-open"></i>
+
+                <h3>Elegant Packaging</h3>
+
+                <p>
+                    Beautiful presentation, every time.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <i class="fas fa-headset"></i>
+
+                <h3>Personal Assistance</h3>
+
+                <p>
+                    Here to help you find your perfect piece.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             NEWSLETTER
+        ====================================== -->
+
+        <section class="newsletter">
+
+            <span class="eyebrow">
+                JOIN THE ROYAL WORLD
+            </span>
+
+            <h2>
+                A Touch of <span>Luxury</span> in Your Inbox
+            </h2>
+
+            <p>
+                Subscribe for collection updates and exclusive announcements.
+            </p>
+
+
+            <form id="newsletterForm">
+
+                <input
+                    type="email"
+                    id="newsletterEmail"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+                <button type="submit">
+
+                    SUBSCRIBE
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+
+        <div class="footer-main">
+
+
+            <!-- FOOTER BRAND -->
+
+            <div class="footer-brand">
+
+                <a href="#home" class="logo">
+                    ROYAL <span>LUXE</span>
+                </a>
+
+                <p>
+                    The art of fine jewellery.
+                    Discover timeless luxury and royal elegance.
+                </p>
+
+            </div>
+
+
+
+            <!-- EXPLORE LINKS -->
+
+            <div class="footer-links">
+
+                <h4>EXPLORE</h4>
+
+                <a href="#home">Home</a>
+
+                <a href="#womenCollection">Women's Collection</a>
+
+                <a href="#menCollection">Men's Collection</a>
+
+                <a href="#about">Our Story</a>
+
+                <a href="login.html">Login / Account</a>
+
+            </div>
+
+
+
+            <!-- COLLECTION LINKS -->
+
+            <div class="footer-links">
+
+                <h4>COLLECTIONS</h4>
+
+                <a href="#womenCollection">Bridal Jewellery</a>
+
+                <a href="#womenCollection">Diamond Collection</a>
+
+                <a href="#menCollection">Men's Watches</a>
+
+                <a href="#menCollection">Men's Rings</a>
+
+            </div>
+
+
+
+            <!-- SOCIAL LINKS -->
+
+            <div class="footer-links">
+
+                <h4>FOLLOW US</h4>
+
+                <div class="social-links">
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Pinterest">
+                        <i class="fab fa-pinterest-p"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <select id="sortSelect" aria-label="Sort products">
-          <option value="default">Sort: Featured</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
-          <option value="name">Name: A to Z</option>
-        </select>
-      </div>
 
-      <div class="product-grid" id="collectionGrid"></div>
-      <div class="no-results" id="noResults">No products found. Try another search.</div>
-    </section>
 
-    <!-- MEN'S COLLECTION -->
-    <section class="men-section section-padding" id="menCollection">
-      <div class="men-banner">
-        <div>
-          <span class="eyebrow">THE GENTLEMAN'S EDITION</span>
-          <h2>Power. Prestige.<br><span>Timeless Gold.</span></h2>
-          <p>Discover bold watches, statement rings and refined accessories.</p>
-          <button class="gold-btn" id="menShopBtn">EXPLORE MEN'S COLLECTION <i class="fas fa-arrow-right"></i></button>
+        <!-- FOOTER BOTTOM -->
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 ROYAL LUXE. ALL RIGHTS RESERVED.
+            </p>
+
+            <p>
+                CRAFTED WITH ELEGANCE <span>✦</span>
+            </p>
+
         </div>
-        <div class="men-banner-mark">RL</div>
-      </div>
-      <div class="section-heading men-heading">
-        <span class="eyebrow">CRAFTED FOR HIM</span>
-        <h2>The Gentleman's <span>Collection</span></h2>
-        <p>Distinctive accessories for a confident style.</p>
-      </div>
-      <div class="men-product-grid" id="menProductGrid"></div>
-    </section>
 
-    <!-- BRAND BANNER -->
-    <section class="royal-banner" id="about">
-      <div class="royal-banner-content">
-        <span class="eyebrow">THE ROYAL LUXE PROMISE</span>
-        <h2>Wear Your <span>Legacy</span></h2>
-        <p>
-          Every creation tells a story of elegance, artistry and timeless beauty.
-          Find the piece that becomes part of yours.
-        </p>
-        <a href="#collections" class="gold-btn">DISCOVER THE COLLECTION <i class="fas fa-arrow-right"></i></a>
-      </div>
-    </section>
+    </footer>
 
-    <!-- FEATURES -->
-    <section class="features section-padding">
-      <div class="feature">
-        <i class="fas fa-gem"></i>
-        <h3>Exquisite Designs</h3>
-        <p>Thoughtfully selected luxury pieces.</p>
-      </div>
-      <div class="feature">
-        <i class="fas fa-crown"></i>
-        <h3>Royal Elegance</h3>
-        <p>Timeless styles for every occasion.</p>
-      </div>
-      <div class="feature">
-        <i class="fas fa-box-open"></i>
-        <h3>Elegant Packaging</h3>
-        <p>Beautiful presentation, every time.</p>
-      </div>
-      <div class="feature">
-        <i class="fas fa-headset"></i>
-        <h3>Personal Assistance</h3>
-        <p>Here to help you find your perfect piece.</p>
-      </div>
-    </section>
 
-    <!-- NEWSLETTER -->
-    <section class="newsletter">
-      <span class="eyebrow">JOIN THE ROYAL WORLD</span>
-      <h2>A Touch of <span>Luxury</span> in Your Inbox</h2>
-      <p>Subscribe for collection updates and exclusive announcements.</p>
-      <form id="newsletterForm">
-        <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
-        <button type="submit">SUBSCRIBE <i class="fas fa-arrow-right"></i></button>
-      </form>
-    </section>
 
-  </main>
+    <!-- =====================================
+         CART OVERLAY
+    ====================================== -->
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <a href="#home" class="logo">ROYAL <span>LUXE</span></a>
-        <p>The art of fine jewellery. Discover timeless luxury and royal elegance.</p>
-      </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
 
-      <div class="footer-links">
-        <h4>EXPLORE</h4>
-        <a href="#home">Home</a>
-        <a href="#womenCollection">Women's Collection</a>
-        <a href="#menCollection">Men's Collection</a>
-        <a href="#about">Our Story</a>
-      </div>
 
-      <div class="footer-links">
-        <h4>COLLECTIONS</h4>
-        <a href="#womenCollection">Bridal Jewellery</a>
-        <a href="#womenCollection">Diamond Collection</a>
-        <a href="#menCollection">Men's Watches</a>
-        <a href="#menCollection">Men's Rings</a>
-      </div>
 
-      <div class="footer-links">
-        <h4>FOLLOW US</h4>
-        <div class="social-links">
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+    <!-- =====================================
+         SHOPPING CART DRAWER
+    ====================================== -->
+
+    <aside class="cart-drawer" id="cartDrawer">
+
+
+        <!-- CART HEADER -->
+
+        <div class="cart-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    YOUR SELECTION
+                </span>
+
+                <h2>Shopping Bag</h2>
+
+            </div>
+
+
+            <button id="cartClose" aria-label="Close cart">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
         </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 ROYAL LUXE. ALL RIGHTS RESERVED.</p>
-      <p>CRAFTED WITH ELEGANCE <span>✦</span></p>
-    </div>
-  </footer>
 
-  <!-- CART OVERLAY -->
-  <div class="cart-overlay" id="cartOverlay"></div>
 
-  <!-- CART DRAWER -->
-  <aside class="cart-drawer" id="cartDrawer">
-    <div class="cart-header">
-      <div>
-        <span class="eyebrow">YOUR SELECTION</span>
-        <h2>Shopping Bag</h2>
-      </div>
-      <button id="cartClose" aria-label="Close cart"><i class="fas fa-times"></i></button>
+
+        <!-- CART ITEMS -->
+
+        <div class="cart-items" id="cartItems">
+
+            <p class="empty-cart">
+                Your shopping bag is empty.
+            </p>
+
+        </div>
+
+
+
+        <!-- CART FOOTER -->
+
+        <div class="cart-footer">
+
+
+            <div class="cart-total-row">
+
+                <span>SUBTOTAL</span>
+
+                <strong id="cartTotal">
+                    Rs. 0
+                </strong>
+
+            </div>
+
+
+            <button id="checkoutBtn" class="gold-btn checkout-btn">
+
+                CONTINUE SHOPPING
+
+                <i class="fas fa-arrow-right"></i>
+
+            </button>
+
+
+            <p>
+                Checkout is a front-end demo.
+                No payment will be processed.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================
+         QUICK VIEW MODAL
+    ====================================== -->
+
+    <div class="quick-modal" id="quickModal">
+
+        <div class="quick-modal-content">
+
+
+            <!-- CLOSE MODAL -->
+
+            <button class="modal-close" id="modalClose" aria-label="Close quick view">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
+
+
+            <!-- PRODUCT IMAGE -->
+
+            <div class="modal-image-wrap">
+
+                <img
+                    src=""
+                    alt=""
+                    id="modalImage"
+                >
+
+            </div>
+
+
+
+            <!-- PRODUCT DETAILS -->
+
+            <div class="modal-details">
+
+                <span class="eyebrow" id="modalCategory">
+                    COLLECTION
+                </span>
+
+                <h2 id="modalTitle">
+                    Product Name
+                </h2>
+
+                <p id="modalDescription"></p>
+
+                <strong class="modal-price" id="modalPrice"></strong>
+
+                <button class="gold-btn" id="modalAddBtn">
+
+                    ADD TO BAG
+
+                    <i class="fas fa-shopping-bag"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="cart-items" id="cartItems">
-      <p class="empty-cart">Your shopping bag is empty.</p>
+
+
+    <!-- =====================================
+         TOAST NOTIFICATION
+    ====================================== -->
+
+    <div class="toast" id="toast">
+
+        <i class="fas fa-check-circle"></i>
+
+        <span id="toastMessage">
+            Added to your bag
+        </span>
+
     </div>
 
-    <div class="cart-footer">
-      <div class="cart-total-row">
-        <span>SUBTOTAL</span>
-        <strong id="cartTotal">Rs. 0</strong>
-      </div>
-      <button id="checkoutBtn" class="gold-btn checkout-btn">CONTINUE SHOPPING <i class="fas fa-arrow-right"></i></button>
-      <p>Checkout is a front-end demo. No payment will be processed.</p>
-    </div>
-  </aside>
-
-  <!-- QUICK VIEW MODAL -->
-  <div class="quick-modal" id="quickModal">
-    <div class="quick-modal-content">
-      <button class="modal-close" id="modalClose" aria-label="Close quick view"><i class="fas fa-times"></i></button>
-      <div class="modal-image-wrap">
-        <img src="" alt="" id="modalImage">
-      </div>
-      <div class="modal-details">
-        <span class="eyebrow" id="modalCategory">COLLECTION</span>
-        <h2 id="modalTitle">Product Name</h2>
-        <p id="modalDescription"></p>
-        <strong class="modal-price" id="modalPrice"></strong>
-        <button class="gold-btn" id="modalAddBtn">ADD TO BAG <i class="fas fa-shopping-bag"></i></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST -->
-  <div class="toast" id="toast">
-    <i class="fas fa-check-circle"></i>
-    <span id="toastMessage">Added to your bag</span>
-  </div>
 
 </body>
+
 </html>
