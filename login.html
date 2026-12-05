@@ -4,14 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login | ROYAL LUXE</title>
+
     <script>
-    if (sessionStorage.getItem("royalLuxeLoggedIn") === "true") {
-        window.location.replace("index.html");
-    }
-</script>
+        if (sessionStorage.getItem("royalLuxeLoggedIn") === "true") {
+            window.location.replace("index.html");
+        }
+    </script>
 
     <link rel="stylesheet" href="login.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -22,240 +25,260 @@
 
 <body>
 
-    <div class="auth-wrapper">
+<div class="auth-wrapper">
 
-        <!-- NAVBAR -->
-        <header class="auth-navbar">
+    <!-- NAVBAR -->
+    <header class="auth-navbar">
 
-            <a href="index.html" class="brand-logo">
-                ROYAL LUXE
-                <span>FINE JEWELLERY & WATCHES</span>
-            </a>
+        <a href="index.html" class="brand-logo">
+            ROYAL LUXE
+            <span>FINE JEWELLERY & WATCHES</span>
+        </a>
 
-            <nav class="auth-nav-links">
-                <a href="index.html">Home</a>
-                <a href="index.html#womenCollection">Collections</a>
-                <a href="index.html#about">Our Story</a>
-                <a href="index.html#newsletter">Contact</a>
-            </nav>
+        <nav class="auth-nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#womenCollection">Collections</a>
+            <a href="index.html#about">Our Story</a>
+            <a href="index.html#newsletter">Contact</a>
+        </nav>
 
-            <div class="nav-actions">
-                <a href="index.html#womenCollection" class="shop-btn">Shop</a>
-                <a href="login.html" class="nav-login">Login</a>
-            </div>
+        <div class="nav-actions">
+            <a href="index.html#womenCollection" class="shop-btn">Shop</a>
+            <a href="login.html" class="nav-login">Login</a>
+        </div>
 
-        </header>
+    </header>
 
-        <!-- MAIN LOGIN SECTION -->
-        <main class="auth-main">
 
-            <!-- LEFT LOGIN FORM -->
-            <section class="auth-form-section">
+    <!-- MAIN SECTION -->
+    <main class="auth-main">
 
-                <div class="form-content">
+        <!-- LOGIN FORM SECTION -->
+        <section class="auth-form-section">
 
-                    <span class="eyebrow" id="formEyebrow">
-                        WELCOME BACK
-                    </span>
+            <div class="form-content">
 
-                    <h1 id="formTitle">
-                        Login to Your<br>Account
-                    </h1>
+                <span class="eyebrow" id="formEyebrow">
+                    WELCOME BACK
+                </span>
 
-                    <p class="form-description" id="formDescription">
-                        Access your account to continue exploring
-                        our exclusive collections.
-                    </p>
+                <h1 id="formTitle">
+                    Login to Your<br>Account
+                </h1>
 
-                    <form id="authForm">
+                <p class="form-description" id="formDescription">
+                    Access your account to continue exploring
+                    our exclusive collections.
+                </p>
 
-                        <!-- NAME FIELD -->
-                        <div class="form-group signup-only hidden" id="nameGroup">
 
-                            <label for="fullName">Full Name</label>
+                <form id="authForm" novalidate>
 
-                            <div class="input-wrapper">
-                                <i class="fa-regular fa-user"></i>
+                    <!-- ERROR / SUCCESS MESSAGE AT TOP -->
+                    <p
+                        class="form-message"
+                        id="formMessage"
+                        aria-live="polite"
+                        role="status"
+                    ></p>
 
-                                <input
-                                    type="text"
-                                    id="fullName"
-                                    placeholder="Enter your full name"
-                                    autocomplete="name"
-                                >
-                            </div>
 
-                        </div>
+                    <!-- FULL NAME -->
+                    <div class="form-group signup-only hidden" id="nameGroup">
 
-                        <!-- EMAIL -->
-                        <div class="form-group">
+                        <label for="fullName">Full Name</label>
 
-                            <label for="email">Email Address</label>
+                        <div class="input-wrapper">
 
-                            <div class="input-wrapper">
-                                <i class="fa-regular fa-envelope"></i>
+                            <i class="fa-regular fa-user"></i>
 
-                                <input
-                                    type="email"
-                                    id="email"
-                                    placeholder="Enter your email"
-                                    required
-                                    autocomplete="email"
-                                >
-                            </div>
+                            <input
+                                type="text"
+                                id="fullName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                            >
 
                         </div>
 
-                        <!-- PASSWORD -->
-                        <div class="form-group">
+                    </div>
 
-                            <label for="password">Password</label>
 
-                            <div class="input-wrapper">
-                                <i class="fa-solid fa-lock"></i>
+                    <!-- EMAIL -->
+                    <div class="form-group">
 
-                                <input
-                                    type="password"
-                                    id="password"
-                                    placeholder="Enter your password"
-                                    required
-                                    minlength="6"
-                                    autocomplete="current-password"
-                                >
+                        <label for="email">Email Address</label>
 
-                                <button
-                                    type="button"
-                                    class="password-toggle"
-                                    id="togglePassword"
-                                    aria-label="Show password"
-                                >
-                                    <i class="fa-regular fa-eye-slash"></i>
-                                </button>
-                            </div>
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                            >
 
                         </div>
 
-                        <!-- CONFIRM PASSWORD -->
-                        <div class="form-group signup-only hidden" id="confirmGroup">
+                    </div>
 
-                            <label for="confirmPassword">Confirm Password</label>
 
-                            <div class="input-wrapper">
-                                <i class="fa-solid fa-shield-halved"></i>
+                    <!-- PASSWORD -->
+                    <div class="form-group">
 
-                                <input
-                                    type="password"
-                                    id="confirmPassword"
-                                    placeholder="Confirm your password"
-                                    minlength="6"
-                                >
-                            </div>
+                        <label for="password">Password</label>
 
-                        </div>
+                        <div class="input-wrapper">
 
-                        <!-- FORGOT PASSWORD -->
-                        <div class="form-options" id="loginOptions">
+                            <i class="fa-solid fa-lock"></i>
 
-                            <label class="remember-option">
-                                <input type="checkbox" id="rememberMe">
-                                <span>Remember me</span>
-                            </label>
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                minlength="8"
+                                autocomplete="current-password"
+                            >
 
-                            <button type="button" id="forgotPassword">
-                                Forgot Password?
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="togglePassword"
+                                aria-label="Show password"
+                            >
+                                <i class="fa-regular fa-eye-slash"></i>
                             </button>
 
                         </div>
 
-                        <!-- SUBMIT -->
-                        <button type="submit" class="submit-btn" id="submitBtn">
-                            <span>Login</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-
-                    </form>
-
-                    <!-- DIVIDER -->
-                    <div class="divider">
-                        <span></span>
-                        <p>OR</p>
-                        <span></span>
                     </div>
 
-                    <!-- GOOGLE BUTTON -->
-                    <button class="google-btn" id="googleBtn" type="button">
 
-                        <i class="fa-brands fa-google"></i>
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="form-group signup-only hidden" id="confirmGroup">
 
-                        <span>Continue with Google</span>
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                minlength="8"
+                                autocomplete="new-password"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FORM OPTIONS -->
+                    <div class="form-options" id="loginOptions">
+
+                        <label class="remember-option">
+
+                            <input type="checkbox" id="rememberMe">
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <button type="button" id="forgotPassword">
+                            Forgot Password?
+                        </button>
+
+                    </div>
+
+
+                    <!-- SUBMIT BUTTON -->
+                    <button type="submit" class="submit-btn" id="submitBtn">
+
+                        <span>Login</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
 
                     </button>
 
-                    <!-- SWITCH LOGIN / SIGNUP -->
-                    <p class="switch-text" id="switchText">
+                </form>
 
-                        Don't have an account?
 
-                        <button type="button" id="switchMode">
-                            Create Account
-                        </button>
+                <!-- LOGIN / SIGNUP SWITCH -->
+                <p class="switch-text" id="switchText">
 
-                    </p>
+                    Don't have an account?
 
-                    <p class="form-message" id="formMessage"></p>
+                    <button type="button" id="switchMode">
+                        Create Account
+                    </button>
 
-                </div>
+                </p>
 
-            </section>
-
-            <!-- RIGHT IMAGE SECTION -->
-            <section class="auth-image-section">
-
-                <div class="image-overlay"></div>
-
-                <div class="image-text">
-
-                    <span>CRAFTED TO PERFECTION</span>
-
-                    <h2>
-                        Elegance Starts<br>
-                        with Your Account
-                    </h2>
-
-                    <p>
-                        Unlock exclusive access, saved favorites,
-                        and a seamless shopping experience.
-                    </p>
-
-                </div>
-
-                <div class="image-bottom-text">
-                    <span>THE ART OF TIMELESS LUXURY</span>
-                    <div class="gold-line"></div>
-                </div>
-
-            </section>
-
-        </main>
-
-        <!-- FOOTER -->
-        <footer class="auth-footer">
-
-            <p>
-                © 2026 ROYAL LUXE. All rights reserved.
-            </p>
-
-            <div class="footer-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Cookie Policy</a>
             </div>
 
-        </footer>
+        </section>
 
-    </div>
 
-    <script src="login.js"></script>
+        <!-- IMAGE SECTION -->
+        <section class="auth-image-section">
+
+            <div class="image-overlay"></div>
+
+            <div class="image-text">
+
+                <span>CRAFTED TO PERFECTION</span>
+
+                <h2>
+                    Elegance Starts<br>
+                    with Your Account
+                </h2>
+
+                <p>
+                    Unlock exclusive access, saved favorites,
+                    and a seamless shopping experience.
+                </p>
+
+            </div>
+
+            <div class="image-bottom-text">
+
+                <span>THE ART OF TIMELESS LUXURY</span>
+
+                <div class="gold-line"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="auth-footer">
+
+        <p>
+            © 2026 ROYAL LUXE. All rights reserved.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<script src="login.js"></script>
 
 </body>
 </html>

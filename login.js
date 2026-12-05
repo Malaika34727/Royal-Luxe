@@ -1,15 +1,15 @@
 
-/* =================================================
-   ROYAL LUXE - LOGIN & SIGNUP SYSTEM
-   JavaScript ES6 + DOM Events
-   BLACK & ROYAL GOLD THEME
-================================================= */
+/* ==========================================
+   ROYAL LUXE - LOGIN & SIGNUP
+   JAVASCRIPT ES6 + EVENTS
+   BLACK + ROYAL GOLD
+========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =============================================
-    // 1. GET HTML ELEMENTS
-    // =============================================
+    // ========================================
+    // 1. DOM ELEMENTS
+    // ========================================
 
     const authForm = document.getElementById("authForm");
 
@@ -27,74 +27,210 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const submitBtn = document.getElementById("submitBtn");
     const switchText = document.getElementById("switchText");
+    const switchMode = document.getElementById("switchMode");
 
     const togglePassword = document.getElementById("togglePassword");
     const forgotPassword = document.getElementById("forgotPassword");
 
     const formMessage = document.getElementById("formMessage");
     const loginOptions = document.getElementById("loginOptions");
-
-    const googleBtn = document.getElementById("googleBtn");
-
     const rememberMe = document.getElementById("rememberMe");
 
 
-    // =============================================
-    // 2. APPLICATION STATE
-    // =============================================
+    // ========================================
+    // 2. CHECK REQUIRED ELEMENTS
+    // ========================================
+
+    if (
+        !authForm ||
+        !formMessage ||
+        !email ||
+        !password ||
+        !submitBtn ||
+        !switchMode ||
+        !switchText ||
+        !nameGroup ||
+        !confirmGroup ||
+        !fullName ||
+        !confirmPassword ||
+        !togglePassword ||
+        !forgotPassword ||
+        !loginOptions ||
+        !rememberMe
+    ) {
+        console.error(
+            "ROYAL LUXE: Required HTML elements are missing."
+        );
+        return;
+    }
+
+
+    // ========================================
+    // 3. APPLICATION STATE
+    // ========================================
 
     let isSignup = false;
     let isPasswordVisible = false;
 
 
-    // =============================================
-    // 3. CHECK EXISTING LOGIN SESSION
-    // =============================================
+    // ========================================
+    // 4. CHECK EXISTING SESSION
+    // ========================================
 
     if (sessionStorage.getItem("royalLuxeLoggedIn") === "true") {
-
         window.location.replace("index.html");
         return;
-
     }
 
 
-    // =============================================
-    // 4. MESSAGE FUNCTION
-    // =============================================
+    // ========================================
+    // 5. SHOW ERROR / SUCCESS MESSAGE
+    // ========================================
 
-    function showMessage(message, type = "success") {
+    const showMessage = (message, type = "error") => {
 
         formMessage.textContent = message;
+        formMessage.className = `form-message ${type}`;
 
-        formMessage.style.color =
-            type === "error" ? "#ff8585" : "#f2d99e";
+        formMessage.style.display = "block";
 
-    }
+        // Keep the message visible at the top of the form
+        formMessage.style.visibility = "visible";
+        formMessage.style.opacity = "1";
+
+    };
 
 
-    // =============================================
-    // 5. CLEAR FORM MESSAGE
-    // =============================================
+    // ========================================
+    // 6. CLEAR MESSAGE
+    // ========================================
 
-    function clearMessage() {
+    const clearMessage = () => {
 
         formMessage.textContent = "";
+        formMessage.className = "form-message";
 
-    }
+        formMessage.style.display = "none";
+
+    };
 
 
-    // =============================================
-    // 6. LOGIN / SIGNUP MODE SWITCH
-    // =============================================
+    // ========================================
+    // 7. VALIDATION FUNCTIONS
+    // ========================================
 
-    function switchAuthMode() {
+    const validateEmail = (value) => {
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        return emailPattern.test(value.trim());
+
+    };
+
+
+    const validatePassword = (value) => {
+
+        const passwordPattern =
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+        return passwordPattern.test(value);
+
+    };
+
+
+    const validateName = (value) => {
+
+        const namePattern = /^[a-zA-Z\s]{3,50}$/;
+
+        return namePattern.test(value.trim());
+
+    };
+
+
+    // ========================================
+    // 8. GET REGISTERED USERS
+    // ========================================
+
+    const getUsers = () => {
+
+        try {
+
+            const users = JSON.parse(
+                localStorage.getItem("royalLuxeUsers") || "[]"
+            );
+
+            return Array.isArray(users) ? users : [];
+
+        } catch (error) {
+
+            console.error(
+                "Could not read registered users:",
+                error
+            );
+
+            return [];
+
+        }
+
+    };
+
+
+    // ========================================
+    // 9. UPDATE LOGIN / SIGNUP MODE
+    // ========================================
+
+    const updateFormMode = () => {
 
         isSignup = !isSignup;
 
         authForm.reset();
-
         clearMessage();
+
+        // Show / hide signup fields
+        nameGroup.classList.toggle("hidden", !isSignup);
+
+        confirmGroup.classList.toggle("hidden", !isSignup);
+
+        loginOptions.classList.toggle("hidden", isSignup);
+
+        // Required fields
+        fullName.required = isSignup;
+
+        confirmPassword.required = isSignup;
+
+        // Password autocomplete
+        password.autocomplete = isSignup
+            ? "new-password"
+            : "current-password";
+
+        // Heading
+        formTitle.innerHTML = isSignup
+            ? "Create Your<br>Account"
+            : "Login to Your<br>Account";
+
+        // Eyebrow
+        formEyebrow.textContent = isSignup
+            ? "JOIN ROYAL LUXE"
+            : "WELCOME BACK";
+
+        // Description
+        formDescription.textContent = isSignup
+            ? "Create your account and discover timeless luxury."
+            : "Access your account to continue exploring our exclusive collections.";
+
+        // Submit button
+        submitBtn.querySelector("span").textContent = isSignup
+            ? "Create Account"
+            : "Login";
+
+        // Switch text
+        switchText.firstChild.textContent = isSignup
+            ? "Already have an account? "
+            : "Don't have an account? ";
+
+        switchMode.textContent = isSignup
+            ? "Login"
+            : "Create Account";
 
         // Reset password visibility
         password.type = "password";
@@ -104,177 +240,89 @@ document.addEventListener("DOMContentLoaded", () => {
         togglePassword.innerHTML =
             '<i class="fa-regular fa-eye-slash"></i>';
 
+        togglePassword.setAttribute(
+            "aria-label",
+            "Show password"
+        );
 
-        if (isSignup) {
-
-            // SIGNUP MODE
-
-            formEyebrow.textContent = "JOIN ROYAL LUXE";
-
-            formTitle.innerHTML = "Create Your<br>Account";
-
-            formDescription.textContent =
-                "Create your account and discover the world of timeless luxury.";
-
-            nameGroup.classList.remove("hidden");
-
-            confirmGroup.classList.remove("hidden");
-
-            fullName.required = true;
-
-            confirmPassword.required = true;
-
-            password.autocomplete = "new-password";
-
-            loginOptions.classList.add("hidden");
-
-            submitBtn.querySelector("span").textContent =
-                "Create Account";
-
-            switchText.innerHTML = `
-                Already have an account?
-                <button type="button" id="switchMode">
-                    Login
-                </button>
-            `;
-
-        } else {
-
-            // LOGIN MODE
-
-            formEyebrow.textContent = "WELCOME BACK";
-
-            formTitle.innerHTML = "Login to Your<br>Account";
-
-            formDescription.textContent =
-                "Access your account to continue exploring our exclusive collections.";
-
-            nameGroup.classList.add("hidden");
-
-            confirmGroup.classList.add("hidden");
-
-            fullName.required = false;
-
-            confirmPassword.required = false;
-
-            password.autocomplete = "current-password";
-
-            loginOptions.classList.remove("hidden");
-
-            submitBtn.querySelector("span").textContent =
-                "Login";
-
-            switchText.innerHTML = `
-                Don't have an account?
-                <button type="button" id="switchMode">
-                    Create Account
-                </button>
-            `;
-
-        }
-
-    }
+    };
 
 
-    // Event delegation: works even after switch button changes
-    switchText.addEventListener("click", (event) => {
+    // ========================================
+    // 10. SWITCH LOGIN / SIGNUP
+    // ========================================
 
-        if (event.target.closest("#switchMode")) {
-
-            switchAuthMode();
-
-        }
-
-    });
+    switchMode.addEventListener("click", updateFormMode);
 
 
-    // =============================================
-    // 7. SHOW / HIDE PASSWORD
-    // =============================================
+    // ========================================
+    // 11. SHOW / HIDE PASSWORD
+    // ========================================
 
     togglePassword.addEventListener("click", () => {
 
         isPasswordVisible = !isPasswordVisible;
 
-        if (isPasswordVisible) {
+        password.type = isPasswordVisible
+            ? "text"
+            : "password";
 
-            password.type = "text";
+        togglePassword.innerHTML = isPasswordVisible
+            ? '<i class="fa-regular fa-eye"></i>'
+            : '<i class="fa-regular fa-eye-slash"></i>';
 
-            togglePassword.innerHTML =
-                '<i class="fa-regular fa-eye"></i>';
-
-            togglePassword.setAttribute(
-                "aria-label",
-                "Hide password"
-            );
-
-        } else {
-
-            password.type = "password";
-
-            togglePassword.innerHTML =
-                '<i class="fa-regular fa-eye-slash"></i>';
-
-            togglePassword.setAttribute(
-                "aria-label",
-                "Show password"
-            );
-
-        }
+        togglePassword.setAttribute(
+            "aria-label",
+            isPasswordVisible
+                ? "Hide password"
+                : "Show password"
+        );
 
     });
 
 
-    // =============================================
-    // 8. PASSWORD VALIDATION
-    // =============================================
+    // ========================================
+    // 12. SIGNUP FUNCTION
+    // ========================================
 
-    function validatePassword(userPassword) {
+    const registerUser = () => {
 
-        if (userPassword.length < 6) {
+        const nameValue = fullName.value.trim();
 
-            showMessage(
-                "Password must contain at least 6 characters.",
-                "error"
-            );
+        const emailValue = email.value.trim().toLowerCase();
 
-            return false;
+        const passwordValue = password.value;
+
+        const confirmValue = confirmPassword.value;
+
+
+        // Full name validation
+        if (!nameValue) {
+
+            showMessage("Please enter your full name.");
+
+            fullName.focus();
+
+            return;
 
         }
 
-        return true;
 
-    }
+        if (!validateName(nameValue)) {
 
+            showMessage("Name must contain 3-50 letters.");
 
-    // =============================================
-    // 9. FORM SUBMISSION
-    // =============================================
+            fullName.focus();
 
-    authForm.addEventListener("submit", (event) => {
+            return;
 
-        event.preventDefault();
-
-        clearMessage();
+        }
 
 
-        // GET USER INPUT
+        // Email validation
+        if (!emailValue) {
 
-        const userEmail = email.value.trim();
-
-        const userPassword = password.value;
-
-        const userName = fullName.value.trim();
-
-
-        // CHECK EMAIL
-
-        if (!userEmail) {
-
-            showMessage(
-                "Please enter your email address.",
-                "error"
-            );
+            showMessage("Please enter your email address.");
 
             email.focus();
 
@@ -283,13 +331,33 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        // CHECK PASSWORD
+        if (!validateEmail(emailValue)) {
 
-        if (!userPassword) {
+            showMessage("Please enter a valid email address.");
+
+            email.focus();
+
+            return;
+
+        }
+
+
+        // Password validation
+        if (!passwordValue) {
+
+            showMessage("Please enter a password.");
+
+            password.focus();
+
+            return;
+
+        }
+
+
+        if (!validatePassword(passwordValue)) {
 
             showMessage(
-                "Please enter your password.",
-                "error"
+                "Password needs 8 characters, uppercase, lowercase and a number."
             );
 
             password.focus();
@@ -299,7 +367,149 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        if (!validatePassword(userPassword)) {
+        // Confirm password validation
+        if (!confirmValue) {
+
+            showMessage("Please confirm your password.");
+
+            confirmPassword.focus();
+
+            return;
+
+        }
+
+
+        if (passwordValue !== confirmValue) {
+
+            showMessage("Passwords do not match.");
+
+            confirmPassword.focus();
+
+            return;
+
+        }
+
+
+        // Check existing users
+        const users = getUsers();
+
+        const existingUser = users.find(
+            user =>
+                user.email.toLowerCase() === emailValue
+        );
+
+
+        if (existingUser) {
+
+            showMessage("This email is already registered.");
+
+            email.focus();
+
+            return;
+
+        }
+
+
+        // Create new user
+        users.push({
+
+            name: nameValue,
+
+            email: emailValue,
+
+            password: passwordValue
+
+        });
+
+
+        // Save user in localStorage
+        try {
+
+            localStorage.setItem(
+                "royalLuxeUsers",
+                JSON.stringify(users)
+            );
+
+        } catch (error) {
+
+            showMessage(
+                "Unable to save account. Please try again."
+            );
+
+            console.error(error);
+
+            return;
+
+        }
+
+
+        // Success message
+        showMessage(
+            "Account created successfully! Please login.",
+            "success"
+        );
+
+
+        submitBtn.disabled = true;
+
+
+        // Switch to login mode
+        setTimeout(() => {
+
+            submitBtn.disabled = false;
+
+            updateFormMode();
+
+            email.value = emailValue;
+
+            showMessage(
+                "Your account is ready. Please login.",
+                "success"
+            );
+
+        }, 1200);
+
+    };
+
+
+    // ========================================
+    // 13. LOGIN FUNCTION
+    // ========================================
+
+    const loginUser = () => {
+
+        const emailValue = email.value.trim().toLowerCase();
+
+        const passwordValue = password.value;
+
+
+        // Email validation
+        if (!emailValue) {
+
+            showMessage("Please enter your email address.");
+
+            email.focus();
+
+            return;
+
+        }
+
+
+        if (!validateEmail(emailValue)) {
+
+            showMessage("Please enter a valid email address.");
+
+            email.focus();
+
+            return;
+
+        }
+
+
+        // Password validation
+        if (!passwordValue) {
+
+            showMessage("Please enter your password.");
 
             password.focus();
 
@@ -308,54 +518,39 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        // =========================================
-        // SIGNUP VALIDATION
-        // =========================================
+        if (passwordValue.length < 8) {
 
-        if (isSignup) {
-
-            if (!userName) {
-
-                showMessage(
-                    "Please enter your full name.",
-                    "error"
-                );
-
-                fullName.focus();
-
-                return;
-
-            }
-
-
-            if (userPassword !== confirmPassword.value) {
-
-                showMessage(
-                    "Passwords do not match.",
-                    "error"
-                );
-
-                confirmPassword.focus();
-
-                return;
-
-            }
-
-
-            // Save demo user name for this session
-
-            sessionStorage.setItem(
-                "royalLuxeUserName",
-                userName
+            showMessage(
+                "Password must contain at least 8 characters."
             );
+
+            password.focus();
+
+            return;
 
         }
 
 
-        // =========================================
-        // DEMO LOGIN SESSION
-        // =========================================
+        // Find registered user
+        const users = getUsers();
 
+        const matchedUser = users.find(
+            user =>
+                user.email.toLowerCase() === emailValue &&
+                user.password === passwordValue
+        );
+
+
+        if (!matchedUser) {
+
+            showMessage("Invalid email or password.");
+
+            return;
+
+        }
+
+
+        // Create login session
         sessionStorage.setItem(
             "royalLuxeLoggedIn",
             "true"
@@ -363,78 +558,74 @@ document.addEventListener("DOMContentLoaded", () => {
 
         sessionStorage.setItem(
             "royalLuxeUserEmail",
-            userEmail
+            matchedUser.email
+        );
+
+        sessionStorage.setItem(
+            "royalLuxeUserName",
+            matchedUser.name
+        );
+
+        sessionStorage.setItem(
+            "royalLuxeRemember",
+            rememberMe.checked ? "true" : "false"
         );
 
 
-        // Remember checkbox is currently a UI preference.
-        // No password is stored in browser storage.
+        // Login success
+        showMessage(
+            `Welcome back, ${matchedUser.name}!`,
+            "success"
+        );
 
-
-        if (rememberMe && rememberMe.checked) {
-
-            sessionStorage.setItem(
-                "royalLuxeRememberPreference",
-                "true"
-            );
-
-        }
-
-
-        // SUCCESS MESSAGE
-
-        if (isSignup) {
-
-            showMessage(
-                "Account form completed! Welcome to ROYAL LUXE."
-            );
-
-        } else {
-
-            showMessage(
-                "Welcome back! Redirecting to ROYAL LUXE..."
-            );
-
-        }
-
-
-        // PREVENT DOUBLE SUBMISSION
 
         submitBtn.disabled = true;
 
-        submitBtn.style.opacity = "0.7";
-
-        submitBtn.querySelector("span").textContent =
-            "Please Wait...";
-
-
-        // REDIRECT TO HOMEPAGE
 
         setTimeout(() => {
 
-            window.location.replace("index.html");
+            window.location.href = "index.html";
 
         }, 1000);
+
+    };
+
+
+    // ========================================
+    // 14. FORM SUBMISSION
+    // ========================================
+
+    authForm.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        clearMessage();
+
+        if (isSignup) {
+
+            registerUser();
+
+        } else {
+
+            loginUser();
+
+        }
 
     });
 
 
-    // =============================================
-    // 10. FORGOT PASSWORD
-    // =============================================
+    // ========================================
+    // 15. FORGOT PASSWORD
+    // ========================================
 
     forgotPassword.addEventListener("click", () => {
 
-        clearMessage();
+        const emailValue = email.value.trim().toLowerCase();
 
-        const userEmail = email.value.trim();
 
-        if (!userEmail) {
+        if (!emailValue) {
 
-            showMessage(
-                "Please enter your email address first.",
-                "error"
-            );
+            showMessage("Please enter your email first.");
 
             email.focus();
 
@@ -443,56 +634,66 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
+        if (!validateEmail(emailValue)) {
+
+            showMessage("Please enter a valid email address.");
+
+            email.focus();
+
+            return;
+
+        }
+
+
+        const users = getUsers();
+
+        const existingUser = users.find(
+            user =>
+                user.email.toLowerCase() === emailValue
+        );
+
+
+        if (!existingUser) {
+
+            showMessage("No account found with this email.");
+
+            return;
+
+        }
+
+
         showMessage(
-            "Password reset is not connected yet. Firebase Authentication is required.",
+            "Password recovery is not available in this demo.",
             "error"
         );
 
     });
 
 
-    // =============================================
-    // 11. GOOGLE SIGN-IN BUTTON
-    // =============================================
+    // ========================================
+    // 16. CLEAR MESSAGE WHEN TYPING
+    // ========================================
 
-    googleBtn.addEventListener("click", () => {
+    [
+        fullName,
+        email,
+        password,
+        confirmPassword
+    ].forEach(input => {
 
-        clearMessage();
-
-        showMessage(
-            "Google sign-in will work after Firebase Google Authentication is connected.",
-            "error"
-        );
-
-    });
-
-
-    // =============================================
-    // 12. CLEAR MESSAGE WHEN USER TYPES
-    // =============================================
-
-    [fullName, email, password, confirmPassword].forEach((input) => {
-
-        input.addEventListener("input", () => {
-
-            clearMessage();
-
-        });
+        input.addEventListener("input", clearMessage);
 
     });
 
 
-    // =============================================
-    // 13. INITIAL PAGE STATE
-    // =============================================
+    // ========================================
+    // 17. INITIALIZE LOGIN PAGE
+    // ========================================
 
-    formEyebrow.textContent = "WELCOME BACK";
+    clearMessage();
 
-    formTitle.innerHTML = "Login to Your<br>Account";
-
-    submitBtn.querySelector("span").textContent = "Login";
-
-
-    console.log("ROYAL LUXE Authentication UI Loaded Successfully.");
+    console.log(
+        "ROYAL LUXE login system loaded successfully."
+    );
 
 });
